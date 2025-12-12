@@ -23,14 +23,13 @@ public class MisAplicacionesController {
     @GetMapping
     public List<Aplicacion> listarMisAplicaciones(HttpServletRequest request) {
 
-        // "sub" de Keycloak (ID del usuario en el realm)
+        // 1. Obtener el "sub" de Keycloak
         String sub = request.getUserPrincipal().getName();
 
-        // Buscar en nuestra BD el usuario ligado a ese Keycloak ID
+
         UsuarioSistema usuario = userService.findByKeycloakId(sub);
 
-        // Por ahora, devuelve todas las apps activas/visibles.
-        // Más adelante filtraremos por roles, categorías, favoritos, etc.
+
         return aplicacionRepo.findAplicacionesAutorizadas(usuario.getIdUsuario());
     }
 }

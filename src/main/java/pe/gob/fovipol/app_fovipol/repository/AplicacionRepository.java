@@ -10,13 +10,6 @@ import java.util.List;
 @Repository
 public interface AplicacionRepository extends JpaRepository<Aplicacion, Long> {
 
-    /**
-     * Por ahora devolvemos TODAS las aplicaciones activas y visibles por defecto.
-     * Más adelante aquí filtraremos por roles de Keycloak y tabla APLICACION_ROL_KEYCLOAK.
-     *
-     * El parámetro idUsuario se mantiene para que el controller compile
-     * y luego podamos usarlo cuando incorporemos favoritos/permisos por usuario.
-     */
     @Query("""
             SELECT a
             FROM Aplicacion a
@@ -26,3 +19,4 @@ public interface AplicacionRepository extends JpaRepository<Aplicacion, Long> {
             """)
     List<Aplicacion> findAplicacionesAutorizadas(Long idUsuario);
 }
+
